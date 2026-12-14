@@ -1,0 +1,561 @@
+:root {
+  --cream: #f5f0e6;
+  --paper: #fffdf7;
+  --olive: #48533a;
+  --dark: #30382b;
+  --muted: #85836e;
+  --burgundy: #89554f;
+  --line: #ded8c8;
+  --gold: #b49a6c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: "DM Sans", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.ambient {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ambient-one {
+  background: #c9b58d;
+  top: -100px;
+  left: -100px;
+}
+
+.ambient-two {
+  background: #a9b19a;
+  bottom: -100px;
+  right: -100px;
+}
+
+main {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 20px 85px;
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.8s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.top-label {
+  position: absolute;
+  top: 32px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+.welcome-content {
+  max-width: 700px;
+  padding: 40px 10px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: 22px;
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(55px, 10vw, 100px);
+  line-height: 0.94;
+  letter-spacing: -3px;
+}
+
+h1 i, h2 i {
+  color: var(--burgundy);
+  font-family: "Italiana", serif;
+  font-weight: 400;
+}
+
+.tiny-flower {
+  color: var(--gold);
+  font-size: 35px;
+  margin: 35px 0 20px;
+}
+
+.intro {
+  color: #777768;
+  line-height: 2;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.primary-btn {
+  background: var(--olive);
+  color: white;
+  border: 1px solid var(--olive);
+  padding: 17px 30px;
+  border-radius: 2px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.primary-btn span {
+  margin-left: 15px;
+  font-size: 16px;
+}
+
+.primary-btn:hover {
+  background: transparent;
+  color: var(--olive);
+  transform: translateY(-3px);
+}
+
+.small-note {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-top: 25px;
+}
+
+.welcome-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  width: 100%;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+
+/* LETTERS */
+
+.letter-paper {
+  width: min(100%, 600px);
+  background:
+    linear-gradient(rgba(255,255,255,0.45), rgba(255,255,255,0.45)),
+    var(--paper);
+  padding: clamp(30px, 7vw, 65px);
+  margin: 25px 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  box-shadow: 0 15px 50px rgba(65, 57, 40, 0.07);
+  position: relative;
+}
+
+.letter-decoration {
+  text-align: right;
+  font-size: 30px;
+  color: var(--gold);
+  margin-bottom: 25px;
+}
+
+.letter-paper h2 {
+  font-size: clamp(42px, 8vw, 65px);
+  line-height: 0.95;
+  margin-bottom: 25px;
+}
+
+.letter-divider {
+  color: var(--gold);
+  text-align: center;
+  margin: 25px 0;
+  letter-spacing: 4px;
+}
+
+.personal-message {
+  white-space: pre-line;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  line-height: 1.8;
+  color: #565748;
+  min-height: 130px;
+}
+
+.letter-signature {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--olive);
+  margin-top: 35px;
+}
+
+.letter-signature i {
+  color: var(--burgundy);
+}
+
+
+/* EBOOK */
+
+.book {
+  width: min(100%, 580px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 60px rgba(57, 53, 36, 0.10);
+  margin: 25px 0;
+}
+
+.book-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.book-content {
+  min-height: 520px;
+  padding: 35px 25px;
+  position: relative;
+}
+
+.book-page {
+  display: none;
+  animation: fadeIn 0.45s ease;
+  text-align: left;
+}
+
+.book-page.active {
+  display: block;
+}
+
+.book-page[data-page="0"] {
+  text-align: center;
+  min-height: 445px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-page[data-page="0"].active {
+  display: flex;
+}
+
+.cover-flower {
+  color: var(--gold);
+  font-size: 40px;
+  margin-bottom: 25px;
+}
+
+.book-title {
+  font-family: "Italiana", serif;
+  font-size: clamp(75px, 14vw, 105px);
+  line-height: 0.85;
+  letter-spacing: 4px;
+  color: var(--olive);
+  margin: 25px 0;
+}
+
+.book-title i {
+  color: var(--burgundy);
+}
+
+.cover-line {
+  height: 1px;
+  width: 100px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+.cover-subtitle {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.author {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--burgundy);
+  margin-top: 35px;
+}
+
+.cover-bottom {
+  color: var(--gold);
+  margin-top: 35px;
+}
+
+.page-number {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--burgundy);
+  margin-bottom: 15px;
+}
+
+.book-page h3 {
+  font-size: 46px;
+  color: var(--olive);
+  line-height: 1;
+}
+
+.poem-author {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 12px;
+  margin-bottom: 28px;
+  letter-spacing: 1px;
+}
+
+.poem {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #555747;
+  padding-bottom: 20px;
+}
+
+.final-shayari {
+  text-align: center;
+  padding: 35px 5px;
+}
+
+.final-shayari h3 {
+  font-size: 42px;
+  margin: 20px 0 35px;
+}
+
+.shayari {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(22px, 5vw, 30px);
+  line-height: 1.6;
+  color: var(--olive);
+}
+
+.final-note {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 25px 0;
+}
+
+.book-navigation {
+  border-top: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.book-navigation span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.page-btn {
+  background: transparent;
+  border: none;
+  color: var(--olive);
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.page-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.book-finish {
+  display: none;
+  margin-bottom: 20px;
+}
+
+
+/* FLOWERS */
+
+.flower-content {
+  max-width: 650px;
+  padding: 30px 10px;
+}
+
+.flower-content h2 {
+  font-size: clamp(55px, 9vw, 85px);
+  line-height: 0.95;
+}
+
+.bouquet {
+  margin: 40px auto 25px;
+  position: relative;
+  width: 270px;
+  padding: 30px 15px;
+}
+
+.bouquet-glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: #c4a7a0;
+  opacity: 0.25;
+  filter: blur(45px);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.roses {
+  position: relative;
+  font-size: 48px;
+  line-height: 1.25;
+  letter-spacing: -8px;
+  z-index: 1;
+  filter: drop-shadow(0 8px 8px rgba(80, 35, 30, 0.12));
+}
+
+.bouquet-wrap {
+  background: #c4a77e;
+  color: white;
+  display: inline-block;
+  padding: 10px 22px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+  transform: rotate(-4deg);
+  box-shadow: 0 5px 12px rgba(50, 40, 20, 0.1);
+}
+
+.flower-message {
+  max-width: 400px;
+  margin: 25px auto 35px;
+  color: var(--muted);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+
+/* FINAL */
+
+.final-paper {
+  margin-top: 35px;
+}
+
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .screen {
+    padding: 75px 18px 85px;
+  }
+
+  .top-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+    width: 90%;
+  }
+
+  h1 {
+    letter-spacing: -2px;
+  }
+
+  .intro {
+    font-size: 12px;
+  }
+
+  .letter-paper {
+    padding: 30px 24px;
+  }
+
+  .personal-message {
+    font-size: 19px;
+  }
+
+  .book-content {
+    padding: 30px 22px;
+  }
+
+  .poem {
+    font-size: 19px;
+  }
+
+  .book-page h3 {
+    font-size: 40px;
+  }
+
+  .book-navigation {
+    padding: 12px 8px;
+  }
+
+  .book-navigation span {
+    font-size: 9px;
+  }
+
+  .page-btn {
+    font-size: 10px;
+  }
+
+  .welcome-bottom {
+    padding: 0 18px;
+    font-size: 8px;
+  }
+
+}
